@@ -6,4 +6,4 @@ data/
 data/*
 .DS_Store
 .vscode/
-.venv/
+.venv/ 

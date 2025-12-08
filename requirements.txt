@@ -1,5 +1,6 @@
-duckdb
-pandas
+apache-airflow==2.6.3
+duckdb>=1.4.3,<2.0
+pandas==2.1.0
 requests
 pyarrow
-apache-airflow==2.6.*/ 
+ruamel.yaml
