@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  airflow:
+    build: .
+    container_name: airflow_projeto_final
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+      # Mapeia logs para você ver erros se precisar
+      - ./logs:/opt/airflow/logs
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      # Define que as DAGs estão na pasta mapeada
+      - AIRFLOW__CORE__DAGS_FOLDER=/opt/airflow/dags
+    # O comando abaixo roda ao iniciar:
+    # 1. Prepara o banco de dados (migrate)
+    # 2. Cria o usuário admin (se não existir)
+    # 3. Inicia o servidor (standalone)
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin || true &&
+      airflow standalone"
